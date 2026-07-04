@@ -1,0 +1,208 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  AUTHOR
+  READER
+}
+
+enum VerificationStatus {
+  NONE
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum BookStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum BookFormat {
+  MARKDOWN
+  PDF
+  EPUB
+  DOCX
+}
+
+enum AdType {
+  BANNER
+  INTERSTITIAL
+}
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  email              String             @unique
+  username           String             @unique
+  passwordHash       String
+  displayName        String?
+  bio                String?
+  avatarUrl          String?
+  role               Role               @default(READER)
+  verificationStatus VerificationStatus @default(NONE)
+  verificationDocs   String[]
+  adminNotes         String?
+  adFrequency        Int                @default(3)
+  stripeAccountId    String?
+  balance            Float              @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  books              Book[]
+  readingSessions    ReadingSession[]
+  reviews            Review[]
+  bookmarks          Bookmark[]
+  verificationReq    VerificationRequest?
+  reviewedVerifs     VerificationRequest[] @relation("ReviewedVerifications")
+  adImpressions      AdImpression[]
+  payouts            Payout[]
+  notifications      Notification[]
+}
+
+model Book {
+  id            String     @id @default(cuid())
+  authorId      String
+  title         String
+  subtitle      String?
+  description   String?
+  coverImageUrl String?
+  genre         String?
+  tags          String[]
+  status        BookStatus @default(DRAFT)
+  format        BookFormat @default(MARKDOWN)
+  fileUrl       String?
+  filePageCount Int?
+  totalReads    Int        @default(0)
+  avgRating     Float      @default(0)
+  adInterval    Int        @default(3)
+  publishedAt   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  author         User              @relation(fields: [authorId], references: [id])
+  chapters       Chapter[]
+  readingSessions ReadingSession[]
+  reviews        Review[]
+  bookmarks      Bookmark[]
+  adImpressions  AdImpression[]
+}
+
+model Chapter {
+  id            String @id @default(cuid())
+  bookId        String
+  title         String
+  chapterNumber Int
+  content       String
+  pageCount     Int    @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  book Book @relation(fields: [bookId], references: [id])
+}
+
+model ReadingSession {
+  id            String   @id @default(cuid())
+  userId        String?
+  bookId        String
+  currentPage   Int      @default(1)
+  totalPagesRead Int     @default(0)
+  startedAt     DateTime @default(now())
+  lastReadAt    DateTime @updatedAt
+  completed     Boolean  @default(false)
+
+  user          User?          @relation(fields: [userId], references: [id])
+  book          Book           @relation(fields: [bookId], references: [id])
+  adImpressions AdImpression[]
+}
+
+model AdImpression {
+  id               String   @id @default(cuid())
+  sessionId        String
+  bookId           String
+  userId           String?
+  pageNumber       Int
+  adType           AdType
+  revenuePlatform  Float    @default(0)
+  revenueAuthor    Float    @default(0)
+  createdAt        DateTime @default(now())
+
+  session ReadingSession @relation(fields: [sessionId], references: [id])
+  book    Book           @relation(fields: [bookId], references: [id])
+  user    User?          @relation(fields: [userId], references: [id])
+}
+
+model Payout {
+  id                String       @id @default(cuid())
+  authorId          String
+  amount            Float
+  status            PayoutStatus @default(PENDING)
+  stripeTransferId  String?
+  createdAt         DateTime     @default(now())
+  paidAt            DateTime?
+
+  author User @relation(fields: [authorId], references: [id])
+}
+
+model VerificationRequest {
+  id            String             @id @default(cuid())
+  userId        String             @unique
+  status        VerificationStatus @default(PENDING)
+  documentsUrl  String[]
+  notes         String?
+  reviewedById  String?
+  createdAt     DateTime           @default(now())
+  reviewedAt    DateTime?
+
+  user       User  @relation(fields: [userId], references: [id])
+  reviewedBy User? @relation("ReviewedVerifications", fields: [reviewedById], references: [id])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  bookId    String
+  rating    Int
+  content   String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  bookId     String
+  pageNumber Int
+  note       String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
