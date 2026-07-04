@@ -63,12 +63,12 @@ export default function MyBooksPage() {
                 </div>
                 <div className="flex items-center gap-1">
                   <Link href={`/books/${book.id}`}>
-                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Button variant="ghost" size="icon" className="h-10 w-10">
                       <Eye className="h-4 w-4" />
                     </Button>
                   </Link>
                   <Link href={`/dashboard/books/${book.id}/edit`}>
-                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Button variant="ghost" size="icon" className="h-10 w-10">
                       <Edit3 className="h-4 w-4" />
                     </Button>
                   </Link>

@@ -27,10 +27,10 @@ const features = [
 ];
 
 const trendingBooks = [
-  { title: "The Silent Echo", author: "Elena Marchetti", reads: "12.4K", rating: 4.8, genre: "Mystery" },
-  { title: "Beyond the Horizon", author: "James K. Parker", reads: "8.9K", rating: 4.6, genre: "Adventure" },
-  { title: "Neon Dreams", author: "Aria Chen", reads: "7.2K", rating: 4.7, genre: "Sci-Fi" },
-  { title: "Letters from Paris", author: "Sophie Laurent", reads: "6.8K", rating: 4.9, genre: "Romance" },
+  { id: "1", title: "The Silent Echo", author: "Elena Marchetti", reads: "12.4K", rating: 4.8, genre: "Mystery" },
+  { id: "2", title: "Beyond the Horizon", author: "James K. Parker", reads: "8.9K", rating: 4.6, genre: "Adventure" },
+  { id: "3", title: "Neon Dreams", author: "Aria Chen", reads: "7.2K", rating: 4.7, genre: "Sci-Fi" },
+  { id: "4", title: "Letters from Paris", author: "Sophie Laurent", reads: "6.8K", rating: 4.9, genre: "Romance" },
 ];
 
 export default function HomePage() {
@@ -52,30 +52,30 @@ export default function HomePage() {
               Read books for free. Support your favorite authors. Publish your own stories
               and earn revenue from every page read.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-4">
-              <Link href="/register">
-                <Button variant="weread" size="xl" className="gap-2">
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+              <Link href="/register" className="w-full sm:w-auto">
+                <Button variant="weread" size="xl" className="gap-2 w-full sm:w-auto">
                   Start Reading Free
-                  <ArrowRight className="h-5 w-5" />
+                  <ArrowRight className="h-5 w-5 shrink-0" />
                 </Button>
               </Link>
-              <Link href="/browse">
-                <Button variant="outline" size="xl">
+              <Link href="/browse" className="w-full sm:w-auto">
+                <Button variant="outline" size="xl" className="w-full sm:w-auto">
                   Explore Books
                 </Button>
               </Link>
             </div>
-            <div className="mt-12 flex items-center justify-center gap-8 text-sm text-muted-foreground">
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-weread" />
+                <BookOpen className="h-4 w-4 shrink-0 text-weread" />
                 <span>10K+ Books</span>
               </div>
               <div className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-weread" />
+                <Users className="h-4 w-4 shrink-0 text-weread" />
                 <span>50K+ Readers</span>
               </div>
               <div className="flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-weread" />
+                <TrendingUp className="h-4 w-4 shrink-0 text-weread" />
                 <span>500+ Authors</span>
               </div>
             </div>
@@ -121,27 +121,29 @@ export default function HomePage() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {trendingBooks.map((book) => (
-            <Card key={book.title} className="group overflow-hidden border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer">
-              <div className="aspect-[3/4] bg-gradient-to-br from-weread/20 to-weread/5 flex items-center justify-center">
-                <BookOpen className="h-12 w-12 text-weread/40 group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <CardContent className="p-4">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-medium text-weread bg-weread/10 px-2 py-0.5 rounded-full">
-                    {book.genre}
-                  </span>
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                    {book.rating}
-                  </div>
+            <Link key={book.id} href={`/books/${book.id}`}>
+              <Card className="group overflow-hidden border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+                <div className="aspect-[3/4] bg-gradient-to-br from-weread/20 to-weread/5 flex items-center justify-center">
+                  <BookOpen className="h-12 w-12 text-weread/40 group-hover:scale-110 transition-transform duration-300" />
                 </div>
-                <h3 className="font-semibold leading-tight group-hover:text-weread transition-colors">
-                  {book.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mt-0.5">{book.author}</p>
-                <p className="text-xs text-muted-foreground mt-2">{book.reads} reads</p>
-              </CardContent>
-            </Card>
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-medium text-weread bg-weread/10 px-2 py-0.5 rounded-full">
+                      {book.genre}
+                    </span>
+                    <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                      {book.rating}
+                    </div>
+                  </div>
+                  <h3 className="font-semibold leading-tight group-hover:text-weread transition-colors">
+                    {book.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-0.5">{book.author}</p>
+                  <p className="text-xs text-muted-foreground mt-2">{book.reads} reads</p>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </section>

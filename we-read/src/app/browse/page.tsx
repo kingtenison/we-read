@@ -92,7 +92,7 @@ export default function BrowsePage() {
                 ]}
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="w-36"
+                className="w-32 sm:w-36"
               />
               <div className="flex border rounded-lg overflow-hidden">
                 <button
@@ -141,20 +141,20 @@ export default function BrowsePage() {
               ) : (
                 <Link key={book.id} href={`/books/${book.id}`}>
                   <Card className="group hover:shadow transition-all duration-200">
-                    <CardContent className="p-4 flex items-center gap-4">
+                    <CardContent className="p-4 flex items-center gap-3 sm:gap-4">
                       <div className="h-16 w-12 shrink-0 rounded-md bg-gradient-to-br from-weread/20 to-weread/5 flex items-center justify-center">
                         <BookOpen className="h-6 w-6 text-weread/40" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold group-hover:text-weread transition-colors">{book.title}</h3>
-                        <p className="text-sm text-muted-foreground">{book.author}</p>
+                        <h3 className="font-semibold group-hover:text-weread transition-colors text-sm sm:text-base">{book.title}</h3>
+                        <p className="text-xs sm:text-sm text-muted-foreground">{book.author}</p>
                       </div>
-                      <Badge variant="weread">{book.genre}</Badge>
-                      <div className="flex items-center gap-1 text-sm">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      <Badge variant="weread" className="hidden sm:inline-flex">{book.genre}</Badge>
+                      <div className="flex items-center gap-1 text-xs sm:text-sm shrink-0">
+                        <Star className="h-3 sm:h-3.5 w-3 sm:w-3.5 fill-amber-400 text-amber-400" />
                         {book.rating}
                       </div>
-                      <span className="text-sm text-muted-foreground">{book.reads}</span>
+                      <span className="text-xs sm:text-sm text-muted-foreground shrink-0">{book.reads}</span>
                     </CardContent>
                   </Card>
                 </Link>

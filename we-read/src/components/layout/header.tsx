@@ -5,12 +5,21 @@ import { BookOpen, Menu, X, Search, LogOut, LayoutDashboard, Shield } from "luci
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
 import { useSession } from "next-auth/react";
-import { useState } from "react";
+import { useState, useEffect, Fragment } from "react";
 
 export function Header() {
   const { data: session } = useSession();
   const user = session?.user;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl">
@@ -96,8 +105,10 @@ export function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t bg-background/95 backdrop-blur-xl animate-in slide-in-from-top-2">
-          <div className="space-y-1 px-4 py-4">
+        <Fragment>
+          <div className="fixed inset-0 bg-black/20 z-40 md:hidden" onClick={() => setMobileMenuOpen(false)} />
+          <div className="relative md:hidden border-t bg-background/95 backdrop-blur-xl animate-in slide-in-from-top-2 z-50">
+            <div className="space-y-1 px-4 py-4">
             <Link
               href="/browse"
               className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
@@ -148,8 +159,9 @@ export function Header() {
                 </Link>
               </div>
             )}
+            </div>
           </div>
-        </div>
+        </Fragment>
       )}
     </header>
   );

@@ -45,23 +45,23 @@ export default function BookDetailPage() {
         Back to Browse
       </Link>
 
-      <div className="grid md:grid-cols-[300px_1fr] gap-8">
-        <div>
-          <div className="aspect-[3/4] rounded-xl bg-gradient-to-br from-weread/30 to-weread/5 flex items-center justify-center border shadow-lg">
-            <BookOpen className="h-20 w-20 text-weread/40" />
+      <div className="grid md:grid-cols-[300px_1fr] gap-6 md:gap-8">
+        <div className="md:sticky md:top-24 self-start">
+          <div className="max-w-[240px] sm:max-w-none mx-auto aspect-[3/4] rounded-xl bg-gradient-to-br from-weread/30 to-weread/5 flex items-center justify-center border shadow-lg">
+            <BookOpen className="h-16 sm:h-20 w-16 sm:w-20 text-weread/40" />
           </div>
 
           <div className="mt-4 flex gap-2">
-            <Link href={`/books/${params.id}/read`} className="flex-1">
+            <Link href={`/books/${params.id}/read`} className="flex-1 min-w-0">
               <Button variant="weread" size="lg" className="w-full gap-2">
-                <BookOpen className="h-4 w-4" />
-                Start Reading
+                <BookOpen className="h-4 w-4 shrink-0" />
+                <span className="truncate">Start Reading</span>
               </Button>
             </Link>
-            <Button variant="outline" size="icon" className="h-11 w-11 shrink-0 rounded-lg">
+            <Button variant="outline" size="icon" className="h-12 w-12 shrink-0 rounded-lg">
               <Bookmark className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" className="h-11 w-11 shrink-0 rounded-lg">
+            <Button variant="outline" size="icon" className="h-12 w-12 shrink-0 rounded-lg">
               <Share2 className="h-4 w-4" />
             </Button>
           </div>

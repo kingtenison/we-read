@@ -221,7 +221,7 @@ export default function ReaderPage() {
             </Button>
 
             <div className="flex items-center gap-2">
-              <button className="p-2 rounded-lg hover:bg-muted transition-colors">
+              <button className="flex items-center justify-center h-11 w-11 rounded-lg hover:bg-muted transition-colors">
                 <Bookmark className="h-4 w-4" />
               </button>
             </div>

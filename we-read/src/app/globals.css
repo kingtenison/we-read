@@ -50,10 +50,31 @@
   --color-ring: oklch(0.553 0.013 58.071);
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button, a, [role="button"] {
+  min-height: 44px;
+}
+
+@media (max-width: 640px) {
+  .desktop-only {
+    display: none !important;
+  }
 }
 
 @layer base {
