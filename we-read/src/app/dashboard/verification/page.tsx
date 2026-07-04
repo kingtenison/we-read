@@ -14,7 +14,7 @@ export default function VerificationPage() {
   if (status === "loading") return null;
   if (!session) redirect("/login");
 
-  const verificationStatus = "none";
+  const verificationStatus: string = "none";
 
   return (
     <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-8">
